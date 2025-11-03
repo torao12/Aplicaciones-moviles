@@ -2,10 +2,12 @@ package com.example.mynavegation.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val Purple80 = Color(0xFFD0BCFF)
-val PurpleGrey80 = Color(0xFFCCC2DC)
-val Pink80 = Color(0xFFEFB8C8)
+// Paleta Clara (Light Theme) - Basada en Azules y Teal
+val Purple80 = Color(0xFFADC6FF)     // Azul claro (Primario)
+val PurpleGrey80 = Color(0xFFBFC6DC) // Gris azulado (Secundario)
+val Pink80 = Color(0xFF99FDEA)       // Teal claro (Terciario) <-- ESTE ES EL CORREGIDO
 
-val Purple40 = Color(0xFF6650a4)
-val PurpleGrey40 = Color(0xFF625b71)
-val Pink40 = Color(0xFF7D5260)
+// Paleta Oscura (Dark Theme) - Basada en Azules y Teal
+val Purple40 = Color(0xFF00497A)     // Azul oscuro (Primario)
+val PurpleGrey40 = Color(0xFF44474E) // Gris oscuro (Secundario)
+val Pink40 = Color(0xFF005047)       // Teal oscuro (Terciario)
