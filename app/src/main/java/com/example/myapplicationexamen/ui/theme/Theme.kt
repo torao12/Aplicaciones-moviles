@@ -9,12 +9,16 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
+import androidx.core.view.WindowCompat
 
 // NOTA: Estas son las variables que creamos en Color.kt
 private val DarkColorScheme = darkColorScheme(
     primary = Blue80,
-    secondary = BlueGrey80,
+    secondary = BlueGrey80, // Añadido
     tertiary = Teal80
 )
 
@@ -51,10 +55,21 @@ fun MyApplicationExamenTheme(
         else -> LightColorScheme
     }
 
-    // (Este 'Typography' debe estar definido en tu archivo Typography.kt)
+    // Efecto secundario para cambiar el color de la barra de estado
+    val view = LocalView.current
+    if (!view.isInEditMode) {
+        SideEffect {
+            val window = (view.context as Activity).window
+            window.statusBarColor = colorScheme.primary.toArgb()
+            // Define si los iconos de la barra de estado deben ser oscuros (para tema claro) o claros (para tema oscuro)
+            WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = !darkTheme
+        }
+    }
+
     MaterialTheme(
         colorScheme = colorScheme,
-        typography = Typography,
+        // Si tienes un archivo Typography.kt, descomenta la siguiente línea
+        // typography = Typography,
         content = content
     )
 }
